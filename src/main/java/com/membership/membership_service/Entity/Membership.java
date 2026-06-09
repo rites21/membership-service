@@ -2,6 +2,7 @@ package com.membership.membership_service.Entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -38,10 +39,9 @@ public class Membership {
     private MembershipStatus status;
 
     @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal priceAtSubscribe;    // snapshot from Plan at subscribe time
+    private BigDecimal priceAtSubscribe;
 
     @Version
-    private Long version;                   // optimistic lock — mention in interview
+    private Long version;
 
-    // FKs as Long IDs (simple demo). @ManyToOne is fine later if you prefer.
 }
